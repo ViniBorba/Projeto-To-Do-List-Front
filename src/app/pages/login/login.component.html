@@ -1,0 +1,14 @@
+<div class="auth-card">
+  <h1>Entrar</h1>
+  <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <label>Usuário
+      <input formControlName="username" placeholder="seu usuário"/>
+    </label>
+    <label>Senha
+      <input type="password" formControlName="password" placeholder="••••••••"/>
+    </label>
+    <button type="submit" [disabled]="loading || form.invalid">Entrar</button>
+  </form>
+  <p class="error" *ngIf="error">{{error}}</p>
+  <a routerLink="/register">Criar conta</a>
+</div>

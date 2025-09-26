@@ -1,0 +1,17 @@
+.topbar{ display:flex; justify-content:space-between; align-items:center; padding:12px; border-bottom:1px solid #eee;
+  .actions{ display:flex; gap:8px; align-items:center;
+    input, select, button { padding:8px; border-radius:8px; border:1px solid #ddd; }
+    button{ background:#0d6efd; color:#fff; border:none; }
+  }
+}
+main{ display:grid; grid-template-columns: 1fr; gap:16px; padding:16px; }
+.create form{ display:grid; grid-template-columns: 1fr 2fr 1fr 1fr auto; gap:8px; }
+.list .card{ border:1px solid #eee; border-radius:12px; padding:12px; margin-bottom:10px; background:#fff; }
+.list .card.done{ opacity:0.75; }
+footer{ display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
+.buttons button{ margin-left:8px; }
+.danger{ background:#dc3545 !important; color:#fff; }
+.loading{ padding:12px; }
+@media (max-width: 720px){
+  .create form{ grid-template-columns: 1fr; }
+}

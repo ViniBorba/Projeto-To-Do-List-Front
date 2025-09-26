@@ -1,0 +1,25 @@
+# === Node / Angular ===
+**/node_modules/
+**/dist/
+**/.angular/
+**/.cache/
+
+# === IDE / OS ===
+.idea/
+*.iml
+.vscode/
+.project
+.classpath
+.settings/
+.DS_Store
+Thumbs.db
+
+# === Env / Config locais (exemplos) ===
+**/.env
+**/.env.*local
+**/application-local.properties
+**/application-local.yml
+
+# logs
+logs/
+**/*.log

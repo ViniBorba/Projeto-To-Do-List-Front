@@ -1,0 +1,50 @@
+<header class="topbar">
+  <h1>Minhas Tarefas</h1>
+  <div class="actions">
+    <!-- use variáveis de template -->
+    <input #q placeholder="Buscar..." (input)="search(q.value)" />
+    <select #s (change)="filterStatus(s.value)">
+      <option value="">Todas</option>
+      <option value="PENDENTE">Pendentes</option>
+      <option value="EM_ANDAMENTO">Em andamento</option>
+      <option value="CONCLUIDA">Concluídas</option>
+    </select>
+    <button (click)="auth.logout()">Sair</button>
+  </div>
+</header>
+
+<main>
+  <section class="create">
+    <h2>Nova Tarefa</h2>
+    <form [formGroup]="form" (ngSubmit)="create()">
+      <input placeholder="Título" formControlName="titulo" required/>
+      <input placeholder="Descrição" formControlName="descricao"/>
+      <input type="date" formControlName="dataVencimento"/>
+      <select formControlName="status">
+        <option value="PENDENTE">Pendente</option>
+        <option value="EM_ANDAMENTO">Em andamento</option>
+        <option value="CONCLUIDA">Concluída</option>
+      </select>
+      <button type="submit">Criar</button>
+    </form>
+  </section>
+
+  <section class="list" *ngIf="(vm$ | async) as vm">
+    <div *ngIf="vm.loading" class="loading">Carregando...</div>
+    <article *ngFor="let t of vm.tasks" class="card" [class.done]="t.status==='CONCLUIDA'">
+      <header>
+        <h3>{{t.titulo}}</h3>
+        <small>Status: {{t.status}}</small>
+      </header>
+      <p>{{t.descricao}}</p>
+      <footer>
+        <small>Criada: {{t.dataCriacao | date:'short'}}</small>
+        <small *ngIf="t.dataVencimento">Vence: {{t.dataVencimento}}</small>
+        <div class="buttons">
+          <button type="button" (click)="done(t.id)" [disabled]="t.status==='CONCLUIDA'">Concluir</button>
+          <button type="button" class="danger" (click)="delete(t.id)">Excluir</button>
+        </div>
+      </footer>
+    </article>
+  </section>
+</main>

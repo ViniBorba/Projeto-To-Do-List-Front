@@ -1,0 +1,11 @@
+<div class="auth-card">
+  <h1>Criar conta</h1>
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <label>Usuário <input formControlName="username"/></label>
+    <label>Senha <input type="password" formControlName="password"/></label>
+    <button [disabled]="loading || form.invalid">Cadastrar</button>
+  </form>
+  <p class="ok" *ngIf="msg">{{msg}}</p>
+  <p class="error" *ngIf="error">{{error}}</p>
+  <a routerLink="/login">Voltar ao login</a>
+</div>
